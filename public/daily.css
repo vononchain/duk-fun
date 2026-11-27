@@ -1,4 +1,4 @@
-/* duk of the day: today's pick big next to its words, then every day so far */
+/* duck of the day: today's pick big next to its words, then every day so far */
 .daily-today { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 50px; align-items: center; padding-block: 60px 70px; border-bottom: 3px solid #111; }
 .daily-today h1 { font-size: clamp(50px, 7vw, 100px); letter-spacing: -4px; line-height: .98; }
 .daily-date { margin-top: 22px; font-size: 18px; }

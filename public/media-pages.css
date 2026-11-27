@@ -14,9 +14,9 @@
 /* stickers: the how-to card */
 .sticker-howto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px 50px; align-items: start; margin-block: 58px 10px; padding: 28px 32px; border: 3px solid #111; border-radius: 4px 9px 3px 7px; background: #fff9e7; transform: rotate(-.4deg); }
 .sticker-howto h2 { font-size: clamp(30px, 3.2vw, 42px); letter-spacing: -1.4px; }
-.howto-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: duk-step; }
-.howto-steps li { display: flex; gap: 14px; align-items: baseline; counter-increment: duk-step; font-size: 17px; line-height: 1.45; }
-.howto-steps li::before { content: counter(duk-step); flex: none; width: 34px; height: 34px; display: inline-grid; place-items: center; border: 2px solid #111; border-radius: 50% 44% 52% 47%; background: #ff7f27; font-weight: 700; font-size: 16px; transform: translateY(-2px); }
+.howto-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: duck-step; }
+.howto-steps li { display: flex; gap: 14px; align-items: baseline; counter-increment: duck-step; font-size: 17px; line-height: 1.45; }
+.howto-steps li::before { content: counter(duck-step); flex: none; width: 34px; height: 34px; display: inline-grid; place-items: center; border: 2px solid #111; border-radius: 50% 44% 52% 47%; background: #ff7f27; font-weight: 700; font-size: 16px; transform: translateY(-2px); }
 .howto-steps strong { text-decoration: underline; text-underline-offset: 4px; }
 .howto-note { grid-column: 2; font-size: 14px; transform: rotate(-1.5deg); justify-self: start; }
 

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//duck.fun//duck hour//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:duck hour
+BEGIN:VEVENT
+UID:duck-hour@duck.fun
+DTSTAMP:20261126T000000Z
+DTSTART:20261126T210000Z
+DTEND:20261126T211000Z
+RRULE:FREQ=DAILY
+SUMMARY:duck hour
+DESCRIPTION:ten minutes. everyone says duck. on x. https://duck.fun/cult.html#duck-hour
+URL:https://duck.fun/cult.html#duck-hour
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:duck hour. say duck.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const config = window.DUK_CONFIG || {};
+  const config = window.DUCK_CONFIG || {};
   const tags = new Set(['reaction', 'dodge', 'pool', 'cult', 'market', 'life', 'season']);
   const assetBase = new URL('assets/', window.location.href);
   const grid = document.getElementById('archive-grid');
@@ -20,19 +20,19 @@
   const post = document.getElementById('archive-post');
   const remix = document.getElementById('archive-remix');
   // copy image (mouse) / share with the picture (touch), from app.js; preparePicture fetches the open meme's png ahead.
-  const preparePicture = window.dukPictureButtons(document.getElementById('archive-share'), document.getElementById('archive-copy'), () => {
+  const preparePicture = window.duckPictureButtons(document.getElementById('archive-share'), document.getElementById('archive-copy'), () => {
     const item = visible[current];
-    return item && { src: item.src, name: item.file.replace(/\.[^.]+$/, ''), text: window.dukPostText(item.caption, item.asset) };
+    return item && { src: item.src, name: item.file.replace(/\.[^.]+$/, ''), text: window.duckPostText(item.caption, item.asset) };
   });
   const items = [];
   const bySource = new Map();
   const byKey = new Map();
   const requestedTag = new URLSearchParams(window.location.search).get('tag');
   // 'new' is a filter, not a tag: memes the sync script published (content.json 'created') since the visitor's last
-  // visit or in the last day, whichever is longer (window.dukNewSince from app.js); ?since=<ms> (home's "since you
+  // visit or in the last day, whichever is longer (window.duckNewSince from app.js); ?since=<ms> (home's "since you
   // were here" link) pins the cutoff to that visit.
   const sinceParam = Number(new URLSearchParams(window.location.search).get('since'));
-  const NEW_SINCE = sinceParam > 0 ? sinceParam : window.dukNewSince || Date.now() - 24 * 60 * 60 * 1000;
+  const NEW_SINCE = sinceParam > 0 ? sinceParam : window.duckNewSince || Date.now() - 24 * 60 * 60 * 1000;
   let filter = tags.has(requestedTag) || requestedTag === 'new' ? requestedTag : 'all';
   let visible = [];
   let current = 0;
@@ -66,7 +66,7 @@
     const relative = decodeURIComponent(source.pathname.slice(assetBase.pathname.length));
     const file = relative.split('/').pop();
     const key = byKey.has(file) ? relative : file;
-    const caption = typeof entry.title === 'string' && entry.title.trim() ? entry.title : 'just duk.';
+    const caption = typeof entry.title === 'string' && entry.title.trim() ? entry.title : 'just duck.';
     const item = {
       src: source.href,
       thumb: thumb ? thumb.href : source.href,
@@ -174,7 +174,7 @@
     position.textContent = `${current + 1} / ${visible.length} in ${filter}`;
     download.href = item.src;
     download.download = item.file;
-    post.href = window.dukPostHref(item.caption, item.asset);
+    post.href = window.duckPostHref(item.caption, item.asset);
     remix.href = `maker.html?base=${encodeURIComponent(`assets/${decodeURIComponent(item.src.slice(assetBase.href.length))}`)}#maker`;
     previous.disabled = next.disabled = visible.length < 2;
     preparePicture(item.src);
@@ -258,10 +258,10 @@
 
   async function loadMedia() {
     try {
-      const media = await window.dukMedia();
+      const media = await window.duckMedia();
       if (!media || !Array.isArray(media.memes)) throw new Error('invalid media');
       for (const entry of media.memes) addItem(entry);
-      note.textContent = 'pick a tag or hit random duk.';
+      note.textContent = 'pick a tag or hit random duck.';
     } catch {
       note.textContent = 'some memes didn\'t load. reload to try again.';
     } finally {

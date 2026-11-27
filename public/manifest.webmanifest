@@ -1,7 +1,7 @@
 {
-  "name": "duk. just duk.",
-  "short_name": "duk.",
-  "description": "everything's coming at you. just duk. memes, the maker, duk of the day and duk hour.",
+  "name": "duck. just duck.",
+  "short_name": "duck.",
+  "description": "everything's coming at you. just duck. memes, the maker, duck of the day and duck hour.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -13,8 +13,8 @@
     { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "duk of the day", "url": "/daily.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "make a duk", "url": "/maker.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "duck of the day", "url": "/daily.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "make a duck", "url": "/maker.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "memes", "url": "/memes.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

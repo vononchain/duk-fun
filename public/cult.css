@@ -43,23 +43,23 @@
 .pfp-picks img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 3px solid #111; border-radius: 5px 2px 7px 3px; }
 .pfp-picks .button { display: block; margin-top: 10px; text-align: center; font-size: 14px; overflow-wrap: anywhere; }
 
-/* duk hour */
-.duk-hour-board { display: grid; grid-template-columns: 1fr 1.35fr .8fr; gap: 24px; align-items: stretch; }
-.duk-hour-clock, .duk-hour-rules, .duk-hour-agenda { border: 3px solid #111; padding: 24px 26px; min-width: 0; }
-.duk-hour-clock { background: #fff9e7; border-radius: 3px 9px 4px 6px; transform: rotate(-.8deg); }
-.duk-hour-clock > p:first-child { font-size: 15px; }
-.duk-hour-clock strong { display: block; font-size: clamp(46px, 5.4vw, 80px); letter-spacing: -3px; line-height: 1.05; margin: 6px 0 12px; }
-#duk-hour-local { font-size: 15px; }
-.duk-hour-clock .duk-hour-inline { display: inline-block; margin: 18px 0 0; white-space: normal; }
-.duk-hour-rules h3, .duk-hour-agenda h3 { font-size: 25px; letter-spacing: -.8px; }
-.duk-hour-rules ol { margin: 12px 0 0; padding-left: 24px; font-size: 16px; }
-.duk-hour-rules li + li { margin-top: 6px; }
-.duk-hour-agenda { background: #ff7f27; border-radius: 6px 2px 9px 3px; transform: rotate(1deg); }
-.duk-hour-agenda dl { margin: 12px 0 16px; }
-.duk-hour-agenda dl > div { display: grid; grid-template-columns: 78px 1fr; gap: 8px; padding-block: 6px; border-bottom: 1px solid #111; }
-.duk-hour-agenda dt { font-weight: bold; }
-.duk-hour-agenda dd { margin: 0; }
-.duk-hour-agenda > p { font-size: 13px; }
+/* duck hour */
+.duck-hour-board { display: grid; grid-template-columns: 1fr 1.35fr .8fr; gap: 24px; align-items: stretch; }
+.duck-hour-clock, .duck-hour-rules, .duck-hour-agenda { border: 3px solid #111; padding: 24px 26px; min-width: 0; }
+.duck-hour-clock { background: #fff9e7; border-radius: 3px 9px 4px 6px; transform: rotate(-.8deg); }
+.duck-hour-clock > p:first-child { font-size: 15px; }
+.duck-hour-clock strong { display: block; font-size: clamp(46px, 5.4vw, 80px); letter-spacing: -3px; line-height: 1.05; margin: 6px 0 12px; }
+#duck-hour-local { font-size: 15px; }
+.duck-hour-clock .duck-hour-inline { display: inline-block; margin: 18px 0 0; white-space: normal; }
+.duck-hour-rules h3, .duck-hour-agenda h3 { font-size: 25px; letter-spacing: -.8px; }
+.duck-hour-rules ol { margin: 12px 0 0; padding-left: 24px; font-size: 16px; }
+.duck-hour-rules li + li { margin-top: 6px; }
+.duck-hour-agenda { background: #ff7f27; border-radius: 6px 2px 9px 3px; transform: rotate(1deg); }
+.duck-hour-agenda dl { margin: 12px 0 16px; }
+.duck-hour-agenda dl > div { display: grid; grid-template-columns: 78px 1fr; gap: 8px; padding-block: 6px; border-bottom: 1px solid #111; }
+.duck-hour-agenda dt { font-weight: bold; }
+.duck-hour-agenda dd { margin: 0; }
+.duck-hour-agenda > p { font-size: 13px; }
 
 /* greeting rules */
 .greeting-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 50px; align-items: start; }
@@ -92,16 +92,16 @@
 .stare-item figcaption { font-size: 12px; margin-top: 8px; line-height: 1.35; }
 .stare-item figcaption b { display: block; font-size: 11px; }
 
-/* duking */
-.duking-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
-.duking-lead { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.5; letter-spacing: -.5px; }
-.duking-lead b { background: #fff9e7; border: 2px solid #111; padding: 0 6px; white-space: nowrap; }
-.duking-sub { font-size: 15px; margin: 16px 0 22px; }
-.duking-rules { border: 3px solid #111; background: #fff9e7; padding: 24px 26px; border-radius: 2px 8px 4px 6px; transform: rotate(.7deg); }
-.duking-rules h3 { font-size: 25px; letter-spacing: -.8px; }
-.duking-rules ol { margin: 12px 0 0; padding-left: 26px; font-size: 16px; }
-.duking-rules li + li { margin-top: 5px; }
-.duking-rules li:last-child { font-weight: bold; text-decoration: underline; text-underline-offset: 5px; }
+/* ducking */
+.ducking-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+.ducking-lead { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.5; letter-spacing: -.5px; }
+.ducking-lead b { background: #fff9e7; border: 2px solid #111; padding: 0 6px; white-space: nowrap; }
+.ducking-sub { font-size: 15px; margin: 16px 0 22px; }
+.ducking-rules { border: 3px solid #111; background: #fff9e7; padding: 24px 26px; border-radius: 2px 8px 4px 6px; transform: rotate(.7deg); }
+.ducking-rules h3 { font-size: 25px; letter-spacing: -.8px; }
+.ducking-rules ol { margin: 12px 0 0; padding-left: 26px; font-size: 16px; }
+.ducking-rules li + li { margin-top: 5px; }
+.ducking-rules li:last-child { font-weight: bold; text-decoration: underline; text-underline-offset: 5px; }
 
 /* weekly rituals */
 .weekly-grid { display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 24px; align-items: stretch; }
@@ -117,15 +117,15 @@
 /* closing */
 .cult-closing { text-align: center; border-top: 3px solid #111; }
 .cult-closing h2 { font-size: clamp(40px, 5vw, 70px); letter-spacing: -2.5px; }
-.cult-closing-duk { font-size: 170px; font-weight: bold; line-height: 1.1; letter-spacing: -12px; transform: rotate(-4deg); }
+.cult-closing-duck { font-size: 170px; font-weight: bold; line-height: 1.1; letter-spacing: -12px; transform: rotate(-4deg); }
 .cult-closing .cult-actions { justify-content: center; }
 
 @media (max-width: 1000px) {
   .position-safely { grid-template-columns: 1fr 1fr; }
   .safely-note { grid-column: 1 / -1; }
-  .go-blue-layout, .duking-layout, .greeting-layout { gap: 30px; }
-  .duk-hour-board { grid-template-columns: 1fr 1fr; }
-  .duk-hour-agenda { grid-column: 1 / -1; }
+  .go-blue-layout, .ducking-layout, .greeting-layout { gap: 30px; }
+  .duck-hour-board { grid-template-columns: 1fr 1fr; }
+  .duck-hour-agenda { grid-column: 1 / -1; }
   .weekly-grid { grid-template-columns: 1fr 1fr; }
   .weekly-daily { grid-column: 1 / -1; }
   .weekly-big { margin: 14px 0; }
@@ -139,11 +139,11 @@
   .position-safely { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
   .safely-note { padding: 20px; transform: none; }
   .safely-fig img { height: 160px; }
-  .go-blue-layout, .duking-layout, .greeting-layout { grid-template-columns: 1fr; }
+  .go-blue-layout, .ducking-layout, .greeting-layout { grid-template-columns: 1fr; }
   .pfp-picks { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
-  .duk-hour-board { grid-template-columns: 1fr; gap: 18px; }
-  .duk-hour-clock, .duk-hour-rules, .duk-hour-agenda { padding: 20px; transform: none; }
-  .duk-hour-clock strong { font-size: 54px; }
+  .duck-hour-board { grid-template-columns: 1fr; gap: 18px; }
+  .duck-hour-clock, .duck-hour-rules, .duck-hour-agenda { padding: 20px; transform: none; }
+  .duck-hour-clock strong { font-size: 54px; }
   .reply-board { transform: none; padding: 20px; }
   .reply-lines button { font-size: 16px; }
   .greeting-rules li { font-size: 15px; grid-template-columns: 30px 1fr; }
@@ -151,10 +151,10 @@
   .translator th, .translator td { padding: 8px 10px; }
   .stare-wall .stare-strip { row-gap: 18px; }
   .stare-item figcaption { font-size: 11px; }
-  .duking-rules { padding: 20px; transform: none; }
-  .duking-lead b { white-space: normal; }
-  .duking-examples { grid-template-columns: 1fr; max-width: 420px; }
+  .ducking-rules { padding: 20px; transform: none; }
+  .ducking-lead b { white-space: normal; }
+  .ducking-examples { grid-template-columns: 1fr; max-width: 420px; }
   .weekly-grid { grid-template-columns: 1fr; gap: 18px; }
   .weekly-card:nth-child(2) { transform: none; }
-  .cult-closing-duk { font-size: 110px; letter-spacing: -8px; }
+  .cult-closing-duck { font-size: 110px; letter-spacing: -8px; }
 }

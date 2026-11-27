@@ -8,16 +8,16 @@
   const TEXT_WIDTH = 872;
   const TEXT_MAX_HEIGHT = 220;
   const MAX_STICKERS = 12;
-  const SHARE_TAIL = 'just duk. $duk @justdukfun https://duk.fun/maker.html';
+  const SHARE_TAIL = 'just duck. $duck @justduckfun https://duck.fun/maker.html';
 
   const sprite = (label, file, group) => ({ label, src: `assets/${file}`, kind: 'sprite', group, tag: null, number: '', alt: '' });
   const quickMeme = (label, file, number, tag) => ({ label, src: `assets/memes/${file}`, kind: 'meme', group: 'meme', tag, number, alt: '' });
 
   const poses = [
-    sprite('standing', 'stand.png', 'duk'),
-    sprite('floating', 'float.png', 'duk'),
-    sprite('the position', 'ducking.png', 'duk'),
-    sprite('got hit', 'hit.png', 'duk')
+    sprite('standing', 'stand.png', 'duck'),
+    sprite('floating', 'float.png', 'duck'),
+    sprite('the position', 'ducking.png', 'duck'),
+    sprite('got hit', 'hit.png', 'duck')
   ];
   const problems = [
     sprite('rent due', 'obj_rent.png', 'problem'),
@@ -30,16 +30,16 @@
   ];
   const bases = [
     poses[0], poses[2], problems[0], problems[1], problems[2],
-    quickMeme('just duk', 'duk.png', '', null),
+    quickMeme('just duck', 'duck.png', '', null),
     quickMeme('the face', 'pfp.png', '', null),
-    quickMeme('still staring', '14_duk_stare.png', '14', 'reaction')
+    quickMeme('still staring', '14_duck_stare.png', '14', 'reaction')
   ].map(base => ({ ...base, quick: true }));
   for (const item of [...poses, ...problems]) {
     if (!bases.some(base => base.src === item.src)) bases.push({ ...item, quick: false });
   }
 
   // Sticker tray: the sprites are always there; sticker packs join once media.json loads.
-  const stickerSets = [{ id: 'sprites', name: 'duk and problems', items: [...poses, ...problems].map(item => ({ label: item.label, src: item.src })) }];
+  const stickerSets = [{ id: 'sprites', name: 'duck and problems', items: [...poses, ...problems].map(item => ({ label: item.label, src: item.src })) }];
 
   const colors = [
     { label: 'blue', value: '#00a2e8' },
@@ -54,7 +54,7 @@
 
   root.innerHTML = `
     <div class="maker-window">
-      <div class="maker-titlebar"><strong>duk paint</strong><span>untitled.png</span></div>
+      <div class="maker-titlebar"><strong>duck paint</strong><span>untitled.png</span></div>
       <div class="maker-workspace">
         <div class="maker-controls">
           <section class="maker-step" aria-labelledby="maker-step-base">
@@ -85,11 +85,11 @@
           <section class="maker-step" aria-labelledby="maker-step-words">
             <h3 id="maker-step-words" class="maker-step-title">3. add words.</h3>
             <div class="maker-field"><label for="maker-top">top text</label><textarea id="maker-top" rows="2" maxlength="120" placeholder="rent is due." aria-describedby="maker-caption-help"></textarea></div>
-            <div class="maker-field"><label for="maker-bottom">bottom text</label><textarea id="maker-bottom" rows="2" maxlength="120" placeholder="just duk." aria-describedby="maker-caption-help"></textarea></div>
+            <div class="maker-field"><label for="maker-bottom">bottom text</label><textarea id="maker-bottom" rows="2" maxlength="120" placeholder="just duck." aria-describedby="maker-caption-help"></textarea></div>
             <div class="maker-field"><label for="maker-more">more words</label><div class="maker-more"><input id="maker-more" type="text" maxlength="60" placeholder="for signs, notes, boxes…" enterkeyhint="done" aria-describedby="maker-more-help"><button class="maker-small" type="button" data-change-words hidden>change</button><button class="maker-small" type="button" data-add-words>add</button></div></div>
             <p id="maker-more-help" class="maker-help">adds a block of words you can drag. on the new formats each one lands in the next empty spot. tap a block to change its words.</p>
             <div class="maker-field"><label for="maker-ink">text color</label><select id="maker-ink"><option value="auto">auto</option><option value="#111111">black</option><option value="#ffffff">white</option><option value="outline">white with black outline</option><option value="#ed1c24">red</option></select></div>
-            <p id="maker-caption-help" class="maker-help">it gets lowercased, like everything duk says. drag the words on the picture to move them.</p>
+            <p id="maker-caption-help" class="maker-help">it gets lowercased, like everything duck says. drag the words on the picture to move them.</p>
           </section>
           <section class="maker-step" aria-labelledby="maker-step-stickers">
             <h3 id="maker-step-stickers" class="maker-step-title">4. stickers.</h3>
@@ -101,7 +101,7 @@
             <button class="maker-download" type="button" disabled>download png.</button>
             <a class="maker-post" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer" aria-describedby="maker-post-note">post on x<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
-          <p id="maker-post-note" class="maker-help">x can't attach the image from here. download the png first, then add it to your post. the post tags @justdukfun: the good ones go on <a href="fame.html">the wall of fame</a>.</p>
+          <p id="maker-post-note" class="maker-help">x can't attach the image from here. download the png first, then add it to your post. the post tags @justduckfun: the good ones go on <a href="fame.html">the wall of fame</a>.</p>
           <p class="maker-export-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
         <figure class="maker-preview">
@@ -123,7 +123,7 @@
           </figcaption>
         </figure>
       </div>
-      <p class="maker-footnote">no watermark. just duk.</p>
+      <p class="maker-footnote">no watermark. just duck.</p>
     </div>`;
 
   const $ = selector => root.querySelector(selector);
@@ -329,10 +329,10 @@
   // the bundled Comic Neue bold, so phones don't fall back to Arial. Canvas never fetches a webfont
   // by itself, so it is loaded up front and every base load waits for it.
   const fontReady = document.fonts && document.fonts.load
-    ? document.fonts.load('bold 40px "duk paint"').catch(() => null)
+    ? document.fonts.load('bold 40px "duck paint"').catch(() => null)
     : Promise.resolve();
   function setFont(size) {
-    context.font = `bold ${size}px "Comic Sans MS", "Comic Sans", "duk paint", Arial, sans-serif`;
+    context.font = `bold ${size}px "Comic Sans MS", "Comic Sans", "duck paint", Arial, sans-serif`;
   }
 
   // Lowercase, at most four typed lines; extra lines are joined rather than dropped.
@@ -690,7 +690,7 @@
     const block = document.createElement('canvas');
     const pen = block.getContext('2d');
     const size = 96;
-    const font = `bold ${size}px "Comic Sans MS", "Comic Sans", "duk paint", Arial, sans-serif`;
+    const font = `bold ${size}px "Comic Sans MS", "Comic Sans", "duck paint", Arial, sans-serif`;
     pen.font = font;
     const lines = [];
     let line = '';
@@ -948,7 +948,7 @@
     saving = true;
     updateDownload();
     exportStatus.textContent = 'making your png…';
-    const filename = `duk-${slug(state.label)}.png`;
+    const filename = `duck-${slug(state.label)}.png`;
     const failed = () => {
       exportStatus.textContent = 'could not save the png. try downloading again.';
       saving = false;
@@ -993,7 +993,7 @@
   applyFilter();
   loadSelection();
 
-  window.dukMedia()
+  window.duckMedia()
     .then(data => {
       const memes = Array.isArray(data && data.memes) ? data.memes : [];
       const kit = (data && data.kit) || {};

@@ -11,12 +11,12 @@
   const INK = '#111111';
   const CREAM = '#fff9e7';
   const ORANGE = '#ff7f27';
-  const RANKS = ['hatchling', 'duckling', 'duk', 'elder duk'];
-  const DEFAULT_RANK = 'duk';
-  const DEFAULT_NAME = 'anon duk';
+  const RANKS = ['hatchling', 'duckling', 'duck', 'elder duck'];
+  const DEFAULT_RANK = 'duck';
+  const DEFAULT_NAME = 'anon duck';
   const PFP_SRC = 'assets/memes/pfp.png';
   const CORNER_SRC = 'assets/ducking.png';
-  const CULT_URL = 'https://duk.fun/cult.html';
+  const CULT_URL = 'https://duck.fun/cult.html';
 
   const two = value => String(value).padStart(2, '0');
   const today = () => {
@@ -62,7 +62,7 @@
           <div class="card-preview-bar"><span>your card</span><span>1200 × 750</span></div>
           <canvas width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="membership card preview" aria-describedby="card-load-status" aria-busy="true">your browser needs canvas support to make a card.</canvas>
           <figcaption>
-            <p id="card-load-status" role="status" aria-live="polite" aria-atomic="true">loading the duk.</p>
+            <p id="card-load-status" role="status" aria-live="polite" aria-atomic="true">loading the duck.</p>
             <button class="button card-retry" type="button" hidden>try again</button>
           </figcaption>
         </figure>
@@ -231,7 +231,7 @@
 
     context.fillStyle = INK;
     context.font = font(74);
-    context.fillText('the duk cult', 116, 146);
+    context.fillText('the duck cult', 116, 146);
     context.font = font(26);
     context.textAlign = 'right';
     context.fillText('membership card', 1084, 140);
@@ -251,7 +251,7 @@
       context.fillStyle = INK;
       context.font = font(26);
       context.textAlign = 'center';
-      context.fillText(pfpState === 'error' ? "the duk didn't load." : 'loading the duk.', 290, 398);
+      context.fillText(pfpState === 'error' ? "the duck didn't load." : 'loading the duck.', 290, 398);
       context.textAlign = 'left';
     }
     context.restore();
@@ -289,7 +289,7 @@
     context.translate(548, 592);
     context.rotate(-0.06);
     context.font = font(54, 'italic');
-    context.fillText('duk.', 0, 0);
+    context.fillText('duck.', 0, 0);
     context.restore();
     penStroke([[520, 608], [830, 603]], 47, 4, false);
     context.font = font(18);
@@ -299,8 +299,8 @@
 
     context.restore();
 
-    canvas.setAttribute('aria-label', `membership card preview. the duk cult. member #${card.number}. ${card.name}. position: assumed. rank: ${card.rank}. joined ${card.date}. signed duk.`);
-    post.href = `https://x.com/intent/post?text=${encodeURIComponent(`joined the duk cult. member #${card.number}. position assumed. just duk. ${CULT_URL}`)}`;
+    canvas.setAttribute('aria-label', `membership card preview. the duck cult. member #${card.number}. ${card.name}. position: assumed. rank: ${card.rank}. joined ${card.date}. signed duck.`);
+    post.href = `https://x.com/intent/post?text=${encodeURIComponent(`joined the duck cult. member #${card.number}. position assumed. just duck. ${CULT_URL}`)}`;
   };
 
   const render = () => {
@@ -328,7 +328,7 @@
     pfp = null;
     pfpState = 'loading';
     retry.hidden = true;
-    loadStatus.textContent = 'loading the duk.';
+    loadStatus.textContent = 'loading the duck.';
     canvas.setAttribute('aria-busy', 'true');
     updateDownload();
     render();
@@ -341,7 +341,7 @@
     }, () => {
       if (token !== loadToken) return;
       pfpState = 'error';
-      loadStatus.textContent = 'the duk art did not load. try again.';
+      loadStatus.textContent = 'the duck art did not load. try again.';
       retry.hidden = false;
     }).finally(() => {
       if (token !== loadToken) return;
@@ -384,7 +384,7 @@
     draw();
     saving = true;
     updateDownload();
-    const filename = `duk-member-${readCard().number}.png`;
+    const filename = `duck-member-${readCard().number}.png`;
     exportStatus.textContent = 'making your card…';
     const failed = () => {
       exportStatus.textContent = 'could not save the png. try again.';

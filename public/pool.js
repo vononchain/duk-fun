@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config = window.DUK_CONFIG || {};
+  const config = window.DUCK_CONFIG || {};
   const $ = (id) => document.getElementById(id);
   const REFRESH_MS = 120000; // /log carries the keeper's ledger; every two minutes is plenty (it adds every ~5 min)
   const TIMEOUT_MS = 8000;
@@ -50,7 +50,7 @@
   };
 
   const showPending = (label) => {
-    ['pp-sol', 'pp-duk', 'pp-lp'].forEach((id) => { $(id).textContent = '—'; });
+    ['pp-sol', 'pp-duck', 'pp-lp'].forEach((id) => { $(id).textContent = '—'; });
     $('pp-state-text').textContent = label;
     setLevel(18, 'no adds yet.');
     $('pp-count').textContent = 'each add and burn will link to its transaction. none yet.';
@@ -66,9 +66,9 @@
     const count = todays
       ? `${todays} ${todays === 1 ? 'add' : 'adds'} today.`
       : `${adds} ${adds === 1 ? 'add' : 'adds'} so far.`;
-    const page = `${(typeof config.SITE === 'string' && /^https:\/\//.test(config.SITE) ? config.SITE : 'https://duk.fun').replace(/\/+$/, '')}/pool.html`;
+    const page = `${(typeof config.SITE === 'string' && /^https:\/\//.test(config.SITE) ? config.SITE : 'https://duck.fun').replace(/\/+$/, '')}/pool.html`;
     $('pp-post').href = `https://x.com/intent/post?text=${encodeURIComponent(
-      `fees go in the pool.\n${count} the lp from each one gets burned.\nreceipts: ${page}\n\njust duk. $DUK`)}`;
+      `fees go in the pool.\n${count} the lp from each one gets burned.\nreceipts: ${page}\n\njust duck. $DUCK`)}`;
     $('pp-post').hidden = !adds;
   };
 
@@ -112,22 +112,22 @@
   const newestFirst = (list) => (Array.isArray(list) ? list : [])
     .filter((entry) => entry && typeof entry.signature === 'string' && entry.signature)
     .sort((a, b) => (isAmount(b.timestamp) ? b.timestamp : 0) - (isAmount(a.timestamp) ? a.timestamp : 0));
-  const receiptRow = (entry) => txRow(entry, [['solAdded', 'sol'], ['dukAdded', 'duk'], ['lpBurned', 'lp burned']]);
+  const receiptRow = (entry) => txRow(entry, [['solAdded', 'sol'], ['duckAdded', 'duck'], ['lpBurned', 'lp burned']]);
 
-  // Fees claimed, the 4% duk reserve the bot keeps in its wallet, and the launch-day curve buys. Missing fields show '—'.
+  // Fees claimed, the 4% duck reserve the bot keeps in its wallet, and the launch-day curve buys. Missing fields show '—'.
   const showWallet = (data) => {
     const totals = (data && data.totals) || {};
     $('pp-claimed').textContent = amount(totals.solClaimed);
     $('pp-held').textContent = whole(data && data.wallet_duk);
-    $('pp-refilled').textContent = whole(totals.dukBoughtForReserve);
+    $('pp-refilled').textContent = whole(totals.duckBoughtForReserve);
     if (data && isAmount(data.wallet_duk) && isAmount(data.duk_reserve)) {
       const pct = isAmount(data.reserve_pct) ? ` (${data.reserve_pct}%)` : '';
-      $('pp-reserve').textContent = `reserve: ${whole(data.wallet_duk)} / ${whole(data.duk_reserve)} duk${pct}${data.reserve_refilling === true ? ' · refilling' : ''}`;
+      $('pp-reserve').textContent = `reserve: ${whole(data.wallet_duk)} / ${whole(data.duk_reserve)} duck${pct}${data.reserve_refilling === true ? ' · refilling' : ''}`;
     } else {
-      $('pp-reserve').textContent = 'reserve: — / 40,000,000 duk';
+      $('pp-reserve').textContent = 'reserve: — / 40,000,000 duck';
     }
     if (data && data.reserve_refilling === true) {
-      $('pp-reserve-status').textContent = `it's below that right now, so ${refillShare(data.reserve_refill_bps)} of each batch buys duk back toward 4%. the rest goes in the pool every time.`;
+      $('pp-reserve-status').textContent = `it's below that right now, so ${refillShare(data.reserve_refill_bps)} of each batch buys duck back toward 4%. the rest goes in the pool every time.`;
     } else if (data && data.reserve_refilling === false) {
       $('pp-reserve-status').textContent = "it's at 4% now, so the refill is off and all of each batch goes in the pool.";
     }
@@ -136,18 +136,18 @@
       ? `${buys.length} ${buys.length === 1 ? 'buy' : 'buys'} on launch day, newest first. the bot doesn't buy on the curve anymore.`
       : 'each buy links to its transaction on solscan.';
     $('pp-curve-rows').replaceChildren(...(buys.length
-      ? buys.map((entry) => txRow(entry, [['solIn', 'sol in'], ['dukOut', 'duk out']]))
+      ? buys.map((entry) => txRow(entry, [['solIn', 'sol in'], ['duckOut', 'duck out']]))
       : [emptyRow(data ? '— no curve buys.' : "— the keeper didn't answer. try again in a minute.", 4)]));
   };
 
   /* ---------- the adds, over time ----------
      /log 'hourly' (the last 48 utc hours) and 'daily' (every utc day since the first add) count the keeper's adds:
-     { hour | day, timestamp (bucket start, unix s), adds, solAdded, dukAdded, lpBurned }, oldest first, zero-filled.
+     { hour | day, timestamp (bucket start, unix s), adds, solAdded, duckAdded, lpBurned }, oldest first, zero-filled.
      The chart is the running total (a step per bucket) with each bucket's own amount as a bar underneath. The hourly
      window starts after the first add, so its running total starts at whatever came before (totals minus the window). */
   const CHART = {
     sol: { field: 'solAdded', unit: 'sol', format: new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 }) },
-    duk: { field: 'dukAdded', unit: 'duk', format: wholeNumbers },
+    duck: { field: 'duckAdded', unit: 'duck', format: wholeNumbers },
     lp: { field: 'lpBurned', unit: 'lp burned', format: new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }) },
   };
   const SPANS = {
@@ -341,7 +341,7 @@
   const showActive = (data) => {
     const totals = data.totals || {};
     $('pp-sol').textContent = amount(totals.solAdded);
-    $('pp-duk').textContent = whole(totals.dukAdded);
+    $('pp-duck').textContent = whole(totals.duckAdded);
     $('pp-lp').textContent = amount(totals.lpBurned);
     const sol = isAmount(totals.solAdded) ? totals.solAdded : 0;
     // Illustrative log scale, capped at 64% so the floating duck's head stays above the frame edge.
@@ -426,11 +426,11 @@
     image.loading = 'lazy';
     image.decoding = 'async';
     image.src = meme.thumb || meme.src;
-    image.alt = meme.alt || meme.title || 'duk in the pool.';
+    image.alt = meme.alt || meme.title || 'duck in the pool.';
     image.width = 1200;
     image.height = 1200;
     const caption = document.createElement('span');
-    caption.textContent = meme.title || 'just duk.';
+    caption.textContent = meme.title || 'just duck.';
     const action = document.createElement('b');
     action.textContent = 'full size ↗';
     caption.append(action);
@@ -438,7 +438,7 @@
     return link;
   };
 
-  window.dukMedia()
+  window.duckMedia()
     .then((media) => {
       const sprite = typeof media.poolSprite === 'string' && media.poolSprite.startsWith('assets/') ? media.poolSprite : null;
       if (sprite) {
@@ -446,7 +446,7 @@
         hero.src = sprite;
         hero.width = 900;
         hero.height = 1549;
-        hero.alt = 'duk floating in the pool.';
+        hero.alt = 'duck floating in the pool.';
         const duck = $('pool-duck');
         duck.src = sprite;
         duck.width = 900;

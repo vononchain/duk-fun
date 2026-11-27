@@ -1,8 +1,8 @@
-// Shared by every page: the media index, social links, the CA box, the community tape, the duk hour clock,
+// Shared by every page: the media index, social links, the CA box, the community tape, the duck hour clock,
 // and the home directory counts. Every block checks for its elements first.
 (() => {
   'use strict';
-  const config = window.DUK_CONFIG || {};
+  const config = window.DUCK_CONFIG || {};
 
   // One media index for every page: assets/media.json (copy-assets.py) plus the fresh drops in
   // assets/content.json (scripts/sync-content.py, newest first). Fresh memes, gifs and clips lead;
@@ -22,7 +22,7 @@
     });
   };
   let media = null;
-  window.dukMedia = () => {
+  window.duckMedia = () => {
     media = media || Promise.all([getJSON('assets/media.json'), getJSON('assets/content.json').catch(() => null)])
       .then(([index, fresh]) => {
         if (!index || typeof index !== 'object') throw new Error('invalid media.json');
@@ -40,14 +40,14 @@
     return media;
   };
 
-  // Duk of the day (home clock, daily.html): each day's pick as written down in assets/daily.json by scripts/daily.py
+  // Duck of the day (home clock, daily.html): each day's pick as written down in assets/daily.json by scripts/daily.py
   // (frozen once recorded). A day the sync hasn't recorded yet gets the pick daily.py will make: the curated archive
   // (media.json memes, no 'created') minus content-rule breakers, sorted by src, pool[(utc day * 7919) % pool length].
   // Resolves { days (newest first, today included), today }.
   const OFF_RULE = /bitcoin|\bbtc\b|\beth\b|\$\d|\d+ ?%|\d+k\b|\d+x\b/i; // same as sync-content.py OFF_RULE
   let daily = null;
-  window.dukDaily = () => {
-    daily = daily || Promise.all([window.dukMedia(), getJSON('assets/daily.json').catch(() => null)]).then(([index, record]) => {
+  window.duckDaily = () => {
+    daily = daily || Promise.all([window.duckMedia(), getJSON('assets/daily.json').catch(() => null)]).then(([index, record]) => {
       const days = list(record && record.days).filter((day) => day && day.date && day.src).map((day) => ({ ...day, recorded: true }));
       const now = Date.now();
       const date = new Date(now).toISOString().slice(0, 10);
@@ -58,7 +58,7 @@
           .sort((a, b) => (a.src < b.src ? -1 : a.src > b.src ? 1 : 0));
         if (pool.length) {
           const pick = pool[(Math.floor(now / 86400000) * 7919) % pool.length];
-          today = { date, src: pick.src, thumb: pick.thumb || pick.src, title: pick.title || 'just duk.', alt: pick.alt || '', recorded: false };
+          today = { date, src: pick.src, thumb: pick.thumb || pick.src, title: pick.title || 'just duck.', alt: pick.alt || '', recorded: false };
           days.push(today);
         }
       }
@@ -69,33 +69,33 @@
   };
 
   // Last visit, per browser (localStorage): a session keeps the time of the one before it, so "new" on the site means
-  // "since you were here" for anyone back after more than a day. window.dukNewSince (ms) is that cutoff.
+  // "since you were here" for anyone back after more than a day. window.duckNewSince (ms) is that cutoff.
   let previousVisit = '';
   try {
-    previousVisit = sessionStorage.getItem('duk-since');
+    previousVisit = sessionStorage.getItem('duck-since');
     if (previousVisit === null) {
-      previousVisit = localStorage.getItem('duk-last-visit') || '';
-      sessionStorage.setItem('duk-since', previousVisit);
+      previousVisit = localStorage.getItem('duck-last-visit') || '';
+      sessionStorage.setItem('duck-since', previousVisit);
     }
-    localStorage.setItem('duk-last-visit', new Date().toISOString());
+    localStorage.setItem('duck-last-visit', new Date().toISOString());
   } catch { previousVisit = ''; }
   const lastVisit = Date.parse(previousVisit);
-  window.dukLastVisit = Number.isFinite(lastVisit) ? lastVisit : null;
-  window.dukNewSince = Math.min(Date.now() - 86400000, window.dukLastVisit ?? Infinity);
+  window.duckLastVisit = Number.isFinite(lastVisit) ? lastVisit : null;
+  window.duckNewSince = Math.min(Date.now() - 86400000, window.duckLastVisit ?? Infinity);
 
-  // Streak: utc days in a row this browser opened the site (localStorage 'duk-streak' = {last, days, best}).
-  // daily.html shows it. window.dukStreak = { days, best } or null without storage.
-  window.dukStreak = null;
+  // Streak: utc days in a row this browser opened the site (localStorage 'duck-streak' = {last, days, best}).
+  // daily.html shows it. window.duckStreak = { days, best } or null without storage.
+  window.duckStreak = null;
   try {
     const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
     const today = dayOf(Date.now());
-    const saved = JSON.parse(localStorage.getItem('duk-streak') || 'null') || {};
+    const saved = JSON.parse(localStorage.getItem('duck-streak') || 'null') || {};
     let days = Number(saved.days) || 0;
     if (saved.last !== today) days = saved.last === dayOf(Date.now() - 86400000) ? days + 1 : 1;
     days = Math.max(days, 1);
     const best = Math.max(Number(saved.best) || 0, days);
-    localStorage.setItem('duk-streak', JSON.stringify({ last: today, days, best }));
-    window.dukStreak = { days, best };
+    localStorage.setItem('duck-streak', JSON.stringify({ last: today, days, best }));
+    window.duckStreak = { days, best };
   } catch { /* private mode: no streak. */ }
 
   const $ = (id) => document.getElementById(id);
@@ -106,24 +106,24 @@
       return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
     } catch { return null; }
   };
-  const site = externalURL(config.SITE) || 'https://duk.fun/';
+  const site = externalURL(config.SITE) || 'https://duck.fun/';
   // Every meme, clip, reaction gif and comic has a share page with its own card (scripts/share-pages.py):
   // s/<path under assets/ without the extension, '/' -> '-'>.html. Post links point there so x shows that piece.
-  window.dukSharePage = (src) => `${site.replace(/\/+$/, '')}/s/${String(src).replace(/^assets\//, '').replace(/\.[^./]+$/, '')
+  window.duckSharePage = (src) => `${site.replace(/\/+$/, '')}/s/${String(src).replace(/^assets\//, '').replace(/\.[^./]+$/, '')
     .replace(/\//g, '-').replace(/[^\w-]/g, '-')}.html`;
-  // The post for one piece: its caption (without a trailing $duk, the tail adds it), the tail, its share page.
-  // dukPostText is the words (the share sheet takes them with the picture); dukPostHref is the x draft.
-  window.dukPostText = (caption, src) => `${String(caption || 'just duk.').replace(/\s*\$duk\s*$/i, '')}\n\njust duk. $DUK\n${window.dukSharePage(src)}`;
-  window.dukPostHref = (caption, src) => `https://x.com/intent/post?text=${encodeURIComponent(window.dukPostText(caption, src))}`;
+  // The post for one piece: its caption (without a trailing $duck, the tail adds it), the tail, its share page.
+  // duckPostText is the words (the share sheet takes them with the picture); duckPostHref is the x draft.
+  window.duckPostText = (caption, src) => `${String(caption || 'just duck.').replace(/\s*\$duck\s*$/i, '')}\n\njust duck. $DUCK\n${window.duckSharePage(src)}`;
+  window.duckPostHref = (caption, src) => `https://x.com/intent/post?text=${encodeURIComponent(window.duckPostText(caption, src))}`;
   // The picture itself into a post: touch screens hand it to the share sheet (x, telegram, messages) with the post
   // words; mouse screens copy it to paste into the post. One of the two buttons shows, whichever this browser can do.
   // piece() returns { src, name (file name, no extension), text } for what's on screen; the returned prepare(src)
   // fetches that file ahead (the share sheet wants it right after the tap). Stills go out as png (all a clipboard
   // takes). Another type ('image/gif', 'video/mp4') shares the file as it is, without a copy button (null): touch only.
-  window.dukPictureButtons = (shareButton, copyButton, piece, type = 'image/png') => {
+  window.duckPictureButtons = (shareButton, copyButton, piece, type = 'image/png') => {
     const extension = type.split('/')[1];
     const canShareFiles = (() => {
-      try { return Boolean(navigator.canShare && navigator.canShare({ files: [new File([''], `duk.${extension}`, { type })] })); } catch { return false; }
+      try { return Boolean(navigator.canShare && navigator.canShare({ files: [new File([''], `duck.${extension}`, { type })] })); } catch { return false; }
     })();
     const canCopyImage = Boolean(copyButton && window.isSecureContext && navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
     const touch = window.matchMedia('(pointer: coarse)').matches;
@@ -156,7 +156,7 @@
       const blob = await prepared.file;
       if (!blob) { prepared = { src: '', file: null }; say(shareButton, "couldn't load it. try download"); return; }
       try {
-        await navigator.share({ files: [new File([blob], `${name || 'duk'}.${extension}`, { type })], text });
+        await navigator.share({ files: [new File([blob], `${name || 'duck'}.${extension}`, { type })], text });
       } catch (error) {
         // a slow download can outlast the tap's permission; the file is ready for the next tap.
         if (error && error.name === 'NotAllowedError') say(shareButton, 'ready. tap share again');
@@ -176,13 +176,13 @@
     });
     return prepare;
   };
-  // A recorded duk of the day has its own card (s/daily-<date>.html); one not recorded yet uses its meme's.
-  window.dukDailyShare = (day) => (day.recorded ? `${site.replace(/\/+$/, '')}/s/daily-${day.date}.html` : window.dukSharePage(day.src));
+  // A recorded duck of the day has its own card (s/daily-<date>.html); one not recorded yet uses its meme's.
+  window.duckDailyShare = (day) => (day.recorded ? `${site.replace(/\/+$/, '')}/s/daily-${day.date}.html` : window.duckSharePage(day.src));
 
   // Play/pause for a muted looping video (gifs as mp4): looping motion needs a way to stop it (WCAG 2.2.2).
   // A pause by hand sticks: data-user-paused='true' keeps the on-screen observers from restarting it.
   // beforePlay runs before a play by hand (media.js loads its lazy src there).
-  window.dukLoopToggle = (video, label, beforePlay) => {
+  window.duckLoopToggle = (video, label, beforePlay) => {
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'loop-toggle';
@@ -215,7 +215,7 @@
     }
   }, { threshold: 0.4 }) : null;
   // Returns false when there's no observer (the caller shows controls instead).
-  window.dukWatchLoop = (video) => {
+  window.duckWatchLoop = (video) => {
     if (!loopWatch) return false;
     loopWatch.observe(video);
     return true;
@@ -256,7 +256,7 @@
       const status = $('copy-status');
       try {
         await navigator.clipboard.writeText($('ca').value);
-        if (status) status.textContent = 'copied. now duk.';
+        if (status) status.textContent = 'copied. now duck.';
       } catch {
         $('ca').focus();
         $('ca').select();
@@ -276,24 +276,24 @@
     });
   }
 
-  // Duk hour: one daily moment (UTC) when everyone says "duk." for ten minutes.
-  // [data-duk-hour] is the header line (minute steps); [data-duk-clock] is the home page clock (second steps).
-  const hourSlots = document.querySelectorAll('[data-duk-hour]');
-  const clocks = document.querySelectorAll('[data-duk-clock]');
-  const [hourText, minuteText] = String(config.DUK_HOUR_UTC || '21:00').split(':');
-  const dukHour = Number(hourText);
-  const dukMinute = Number(minuteText) || 0;
-  if ((hourSlots.length || clocks.length) && Number.isInteger(dukHour) && dukHour >= 0 && dukHour < 24) {
+  // Duck hour: one daily moment (UTC) when everyone says "duck." for ten minutes.
+  // [data-duck-hour] is the header line (minute steps); [data-duck-clock] is the home page clock (second steps).
+  const hourSlots = document.querySelectorAll('[data-duck-hour]');
+  const clocks = document.querySelectorAll('[data-duck-clock]');
+  const [hourText, minuteText] = String(config.DUCK_HOUR_UTC || '21:00').split(':');
+  const duckHour = Number(hourText);
+  const duckMinute = Number(minuteText) || 0;
+  if ((hourSlots.length || clocks.length) && Number.isInteger(duckHour) && duckHour >= 0 && duckHour < 24) {
     const windowMs = 10 * 60 * 1000;
     const postIntent = (text) => `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
-    // Becomes today's duk share page once the home clock has picked one (below).
-    let postHref = postIntent(`duk.\n${site}`);
+    // Becomes today's duck share page once the home clock has picked one (below).
+    let postHref = postIntent(`duck.\n${site}`);
     const pad = (value) => String(value).padStart(2, '0');
-    const utcLabel = `${pad(dukHour)}:${pad(dukMinute)} utc`;
+    const utcLabel = `${pad(duckHour)}:${pad(duckMinute)} utc`;
     const moment = () => {
       const now = Date.now();
       const today = new Date(now);
-      const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), dukHour, dukMinute);
+      const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), duckHour, duckMinute);
       const live = now >= start && now < start + windowMs;
       return { now, start, live, next: now < start ? start : start + 24 * 60 * 60 * 1000 };
     };
@@ -306,11 +306,11 @@
           slot.dataset.state = 'live';
           const link = document.createElement('a');
           link.href = postHref;
-          link.dataset.dukPost = '';
+          link.dataset.duckPost = '';
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.textContent = 'post duk. on x';
-          slot.replaceChildren(document.createTextNode('duk hour. say duk. '), link);
+          link.textContent = 'post duck. on x';
+          slot.replaceChildren(document.createTextNode('duck hour. say duck. '), link);
           return;
         }
         slot.dataset.state = 'waiting';
@@ -318,8 +318,8 @@
         const hours = Math.floor(minutes / 60);
         const remainder = minutes % 60;
         const wait = hours ? `${hours}h ${remainder}m` : `${remainder}m`;
-        slot.replaceChildren(document.createTextNode(`next duk hour in ${wait}`));
-        slot.title = `duk hour is ${utcLabel} daily`;
+        slot.replaceChildren(document.createTextNode(`next duck hour in ${wait}`));
+        slot.title = `duck hour is ${utcLabel} daily`;
       });
     };
     const tick = () => {
@@ -331,19 +331,19 @@
         const state = live ? 'live' : 'waiting';
         if (clock.dataset.state !== state) {
           clock.dataset.state = state;
-          clock.querySelector('[data-duk-clock-label]').textContent = live ? 'duk hour is on. it ends in' : 'next duk hour in';
-          const action = clock.querySelector('[data-duk-clock-action]');
-          action.textContent = live ? 'post duk. on x' : 'make a duk for it';
+          clock.querySelector('[data-duck-clock-label]').textContent = live ? 'duck hour is on. it ends in' : 'next duck hour in';
+          const action = clock.querySelector('[data-duck-clock-action]');
+          action.textContent = live ? 'post duck. on x' : 'make a duck for it';
           action.href = live ? postHref : 'maker.html';
-          action.toggleAttribute('data-duk-post', live);
+          action.toggleAttribute('data-duck-post', live);
           action.target = live ? '_blank' : '';
           action.rel = live ? 'noopener noreferrer' : '';
         }
-        clock.querySelector('[data-duk-clock-face]').textContent = face;
+        clock.querySelector('[data-duck-clock-face]').textContent = face;
       });
     };
     clocks.forEach((clock) => {
-      const local = clock.querySelector('[data-duk-clock-local]');
+      const local = clock.querySelector('[data-duck-clock-local]');
       if (local) {
         // Today's (or tomorrow's) actual moment, so daylight saving shifts show correctly.
         const at = new Date(moment().next);
@@ -355,29 +355,29 @@
     if (clocks.length) {
       tick();
       window.setInterval(tick, 1000);
-      // Today's duk (window.dukDaily): one meme a day, the same for everyone; the clock links daily.html.
-      // "post duk. on x" links its share page during duk hour.
-      window.dukDaily().then(({ today: pick }) => {
+      // Today's duck (window.duckDaily): one meme a day, the same for everyone; the clock links daily.html.
+      // "post duck. on x" links its share page during duck hour.
+      window.duckDaily().then(({ today: pick }) => {
         if (!pick) return;
-        postHref = postIntent(`duk.\n${window.dukDailyShare(pick)}`);
-        document.querySelectorAll('[data-duk-post]').forEach((link) => { link.href = postHref; });
+        postHref = postIntent(`duck.\n${window.duckDailyShare(pick)}`);
+        document.querySelectorAll('[data-duck-post]').forEach((link) => { link.href = postHref; });
         clocks.forEach((clock) => {
-          const today = clock.querySelector('[data-duk-today]');
+          const today = clock.querySelector('[data-duck-today]');
           if (!today) return;
           const image = today.querySelector('img');
           Object.assign(image, { src: pick.thumb || pick.src, width: 480, height: 480, alt: '' });
           today.href = 'daily.html';
-          today.setAttribute('aria-label', `today's duk: ${pick.title || 'just duk.'}`);
+          today.setAttribute('aria-label', `today's duck: ${pick.title || 'just duck.'}`);
           today.classList.add('is-picked');
         });
-      }).catch(() => { /* the plain duk stays. */ });
+      }).catch(() => { /* the plain duck stays. */ });
     }
   }
 
   // Home directory: live counts of what the copier and the sync script published.
   const counts = document.querySelectorAll('[data-count]');
   if (counts.length) {
-    window.dukMedia()
+    window.duckMedia()
       .then((media) => {
         const totals = {
           memes: (media.memes || []).length + (Array.isArray(config.memes) ? config.memes.length : 0),
@@ -422,7 +422,7 @@
       let toggle = null;
       if (gif.mp4) {
         art.defaultMuted = true;
-        if (window.dukWatchLoop(art)) toggle = window.dukLoopToggle(art, gif.title || 'reaction gif');
+        if (window.duckWatchLoop(art)) toggle = window.duckLoopToggle(art, gif.title || 'reaction gif');
       }
       // The button sits beside the link (a button inside a link is invalid), over the frame's corner.
       return make('li', { class: 'fresh-tile is-gif' },
@@ -458,7 +458,7 @@
       return hours < 48 ? `updated ${hours} ${hours === 1 ? 'hour' : 'hours'} ago.` : `updated ${new Date(stamp).toLocaleDateString()}.`;
     };
 
-    window.dukMedia()
+    window.duckMedia()
       .then((media) => {
         const memes = list(media.memes).filter((item) => item.src).slice(0, 7);
         const gifs = list(media.gifs).filter((item) => item.mp4 || item.gif).slice(0, 3);
@@ -479,11 +479,11 @@
 
   // Home: "since you were here" for people coming back, counted from content.json 'created'.
   const since = document.querySelector('[data-since]');
-  if (since && window.dukLastVisit) {
-    window.dukMedia().then((media) => {
-      const after = (item) => item && typeof item.created === 'string' && Date.parse(item.created) > window.dukLastVisit;
+  if (since && window.duckLastVisit) {
+    window.duckMedia().then((media) => {
+      const after = (item) => item && typeof item.created === 'string' && Date.parse(item.created) > window.duckLastVisit;
       const counts = [
-        [list(media.memes).filter(after).length, 'meme', `memes.html?tag=new&since=${window.dukLastVisit}`],
+        [list(media.memes).filter(after).length, 'meme', `memes.html?tag=new&since=${window.duckLastVisit}`],
         [list(media.videos && media.videos.clips).filter(after).length, 'clip', 'watch.html'],
         [list(media.gifs).filter(after).length, 'reaction gif', 'stickers.html#gifs'],
         [list(media.comics).filter(after).length, 'comic', 'comics.html'],
@@ -515,7 +515,7 @@
         const link = document.createElement('a');
         link.className = 'fresh-frame';
         link.href = `fame.html#fame-${entry.id}`;
-        link.setAttribute('aria-label', `${entry.caption || 'a duk'} by @${entry.by}`);
+        link.setAttribute('aria-label', `${entry.caption || 'a duck'} by @${entry.by}`);
         const image = document.createElement('img');
         image.loading = 'lazy';
         Object.assign(image, { src: entry.thumb || entry.src, alt: '', width: 480, height: 480, decoding: 'async' });
@@ -562,7 +562,7 @@
     window.setInterval(() => { if (!document.hidden) showPoolToday(); }, 120000);
   }
 
-  // "put duk on your home screen": shown only when the browser offers an install (manifest.webmanifest).
+  // "put duck on your home screen": shown only when the browser offers an install (manifest.webmanifest).
   const installButtons = document.querySelectorAll('[data-install]');
   if (installButtons.length) {
     let offer = null;

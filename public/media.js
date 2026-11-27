@@ -1,10 +1,10 @@
 // stickers.html + watch.html: everything renders from the shared media index (app.js), so new packs, gifs and clips just show up.
 (() => {
   'use strict';
-  const config = window.DUK_CONFIG || {};
+  const config = window.DUCK_CONFIG || {};
   const $ = (id) => document.getElementById(id);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const site = (typeof config.SITE === 'string' && /^https:\/\//.test(config.SITE) ? config.SITE : 'https://duk.fun').replace(/\/+$/, '') + '/';
+  const site = (typeof config.SITE === 'string' && /^https:\/\//.test(config.SITE) ? config.SITE : 'https://duck.fun').replace(/\/+$/, '') + '/';
 
   const el = (tag, props = {}, ...children) => {
     const node = document.createElement(tag);
@@ -36,7 +36,7 @@
   const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
   // Looping previews only load and play while on screen. Reduced motion: loaded, never autoplayed (app.js pauses
-  // every looping video when reduced motion turns on, and makes their play/pause buttons: dukLoopToggle).
+  // every looping video when reduced motion turns on, and makes their play/pause buttons: duckLoopToggle).
   const loadVideo = (video) => {
     if (video.dataset.loaded) return;
     video.dataset.loaded = 'true';
@@ -87,7 +87,7 @@
       if (shouldPlay(video)) video.play().catch(() => { /* the button still says play. */ });
     }
   };
-  const loopToggle = (video, label) => window.dukLoopToggle(video, label, () => loadVideo(video));
+  const loopToggle = (video, label) => window.duckLoopToggle(video, label, () => loadVideo(video));
 
   const copyText = async (text, status, done) => {
     try {
@@ -183,7 +183,7 @@
     const anyExport = items.some((item) => isWebm(item) && hasExport(item));
     items.forEach((item, itemIndex) => {
       const caption = item.alt || `sticker ${itemIndex + 1}.`;
-      const label = `duk sticker: ${caption}`;
+      const label = `duck sticker: ${caption}`;
       const { media, toggle } = stickerPreview(item, label);
       // the mp4/gif exports are flat on white, so their frame goes white to match.
       const frame = el('div', { class: isWebm(item) && hasExport(item) ? 'sticker-frame is-export' : 'sticker-frame' }, media);
@@ -242,7 +242,7 @@
     }
     const cards = gifs.map((gif, i) => {
       const title = gif.title || `reaction ${i + 1}.`;
-      const label = gif.alt || `duk reaction: ${title}`;
+      const label = gif.alt || `duck reaction: ${title}`;
       const titleId = `gif-${i}-title`;
       const { media: art, toggle } = loopingArt({ mp4: gif.mp4, gif: gif.gif, poster: gif.poster, label, toggleLabel: title, cls: 'gif-art', size: 480 });
       const status = el('p', { class: 'gif-status', role: 'status', 'aria-live': 'polite' });
@@ -251,12 +251,12 @@
       copy.addEventListener('click', () => copyText(absolute(share), status, 'link copied.'));
       // phones: the gif itself to the share sheet (x posts it as a gif), with the post words.
       const shareFile = gif.gif ? el('button', { type: 'button', class: 'gif-copy', text: 'share', hidden: true, 'aria-describedby': titleId }) : null;
-      if (shareFile) window.dukPictureButtons(shareFile, null, () => ({ src: gif.gif, name: fileName(gif.gif).replace(/\.[^.]+$/, ''), text: window.dukPostText(title, share) }), 'image/gif');
+      if (shareFile) window.duckPictureButtons(shareFile, null, () => ({ src: gif.gif, name: fileName(gif.gif).replace(/\.[^.]+$/, ''), text: window.duckPostText(title, share) }), 'image/gif');
       const buttons = el('div', { class: 'gif-actions' },
         gif.gif ? el('a', { href: gif.gif, download: fileName(gif.gif), text: 'gif', 'aria-label': `download ${title} as gif` }) : null,
         gif.mp4 ? el('a', { href: gif.mp4, download: fileName(gif.mp4), text: extension(gif.mp4), 'aria-label': `download ${title} as ${extension(gif.mp4)}` }) : null,
         copy,
-        el('a', { href: window.dukPostHref(title, share), target: '_blank', rel: 'noopener', 'aria-label': `post ${title} on x`, text: 'post it' }),
+        el('a', { href: window.duckPostHref(title, share), target: '_blank', rel: 'noopener', 'aria-label': `post ${title} on x`, text: 'post it' }),
         shareFile);
       return el('li', { class: 'gif-card', id: stemId('gif', gif.gif || gif.mp4) },
         el('div', { class: 'gif-frame' }, art, toggle),
@@ -288,7 +288,7 @@
       return;
     }
     const video = $('trailer-video');
-    const title = trailer.title || 'duk. the trailer.';
+    const title = trailer.title || 'duck. the trailer.';
     $('trailer-title').textContent = title;
     video.setAttribute('aria-label', title);
     if (trailer.poster) video.poster = trailer.poster;
@@ -373,8 +373,8 @@
         video = el('video', { class: 'clip-video', controls: true, playsInline: true, preload: 'auto', poster: clip.poster, width, height, 'aria-label': clip.alt || title, src: clip.src });
         video.addEventListener('play', () => { next.hidden = true; });
         video.addEventListener('ended', () => {
-          if (!card.duk_next) return;
-          next.textContent = `up next: ${card.duk_next.duk_title}`;
+          if (!card.duck_next) return;
+          next.textContent = `up next: ${card.duck_next.duck_title}`;
           next.hidden = false;
         });
         play.replaceWith(video);
@@ -384,14 +384,14 @@
     };
     play.addEventListener('click', start);
     next.addEventListener('click', () => {
-      const upcoming = card.duk_next;
+      const upcoming = card.duck_next;
       upcoming.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
-      upcoming.duk_start();
+      upcoming.duck_start();
     });
     stage.append(play);
     // phones: the clip file itself to the share sheet (x posts it as a video), with the post words.
     const shareClip = /\.mp4$/i.test(clip.src) ? el('button', { type: 'button', class: 'clip-download', hidden: true, 'aria-label': `share ${title}`, text: 'share' }) : null;
-    if (shareClip) window.dukPictureButtons(shareClip, null, () => ({ src: clip.src, name: fileName(clip.src).replace(/\.[^.]+$/, ''), text: window.dukPostText(title, clip.src) }), 'video/mp4');
+    if (shareClip) window.duckPictureButtons(shareClip, null, () => ({ src: clip.src, name: fileName(clip.src).replace(/\.[^.]+$/, ''), text: window.duckPostText(title, clip.src) }), 'video/mp4');
     const card = el('li', { class: 'clip-card', id },
       stage,
       el('div', { class: 'clip-info' },
@@ -399,11 +399,11 @@
         length ? el('time', { class: 'clip-length', dateTime: `PT${Math.round(clip.duration)}S`, 'aria-label': spokenLength(clip.duration), text: length }) : null),
       el('div', { class: 'clip-actions' },
         el('a', { class: 'clip-download', href: clip.src, download: fileName(clip.src), 'aria-label': `download ${title} (${extension(clip.src)})`, text: `download ${extension(clip.src)}` }),
-        el('a', { class: 'clip-download', href: window.dukPostHref(title, clip.src), target: '_blank', rel: 'noopener', 'aria-label': `post ${title} on x`, text: 'post it' }),
+        el('a', { class: 'clip-download', href: window.duckPostHref(title, clip.src), target: '_blank', rel: 'noopener', 'aria-label': `post ${title} on x`, text: 'post it' }),
         shareClip,
         next));
-    card.duk_start = start;
-    card.duk_title = title;
+    card.duck_start = start;
+    card.duck_title = title;
     return card;
   };
 
@@ -416,7 +416,7 @@
       return;
     }
     const cards = clips.map((clip, i) => videoCard(clip, i, { kind: 'clip', width: clip.width || 1080, height: clip.height || 1080 }));
-    cards.forEach((card, i) => { card.duk_next = cards[i + 1] || null; });
+    cards.forEach((card, i) => { card.duck_next = cards[i + 1] || null; });
     grid.replaceChildren(...cards);
     showLinked(cards);
   };
@@ -439,7 +439,7 @@
 
   const page = document.body.dataset.media;
   if (page !== 'stickers' && page !== 'watch') return;
-  window.dukMedia()
+  window.duckMedia()
     .then((media) => (page === 'stickers' ? renderStickers(media) : renderWatch(media)))
     .catch(() => {
       if (page === 'stickers') {

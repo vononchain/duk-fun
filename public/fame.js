@@ -1,6 +1,6 @@
 // The wall of fame: assets/fame.json (hand-fed by scripts/add-fame.py) -> one credited card per piece, newest first.
 // Cards carry id 'fame-<entry id>' (share pages land there); gifs loop only on screen, never with reduced motion,
-// and carry a play/pause button (app.js dukWatchLoop / dukLoopToggle).
+// and carry a play/pause button (app.js duckWatchLoop / duckLoopToggle).
 (() => {
   const grid = document.querySelector('[data-fame]');
   if (!grid) return;
@@ -29,17 +29,17 @@
     const size = { width: entry.width, height: entry.height };
     if (entry.kind === 'image') {
       return el('a', { className: 'fame-art', href: entry.src, ...external },
-        el('img', { loading: 'lazy', src: entry.thumb || entry.src, alt: entry.alt || `a duk made by @${entry.by}`, decoding: 'async', ...size }),
+        el('img', { loading: 'lazy', src: entry.thumb || entry.src, alt: entry.alt || `a duck made by @${entry.by}`, decoding: 'async', ...size }),
         el('span', { className: 'sr-only', text: ' (full size, opens in a new tab)' }));
     }
     const video = el('video', { className: 'fame-video', src: entry.src, poster: entry.thumb, preload: 'none', playsinline: '', ...size,
-      'aria-label': entry.alt || `a duk clip made by @${entry.by}` });
+      'aria-label': entry.alt || `a duck clip made by @${entry.by}` });
     video.playsInline = true;
     if (entry.kind === 'gif') {
       video.muted = true;
       video.loop = true;
-      if (window.dukWatchLoop(video)) {
-        return el('div', { className: 'fame-art' }, video, window.dukLoopToggle(video, `the gif by @${entry.by}`));
+      if (window.duckWatchLoop(video)) {
+        return el('div', { className: 'fame-art' }, video, window.duckLoopToggle(video, `the gif by @${entry.by}`));
       }
     }
     video.controls = true;
@@ -50,7 +50,7 @@
     const by = el('a', { href: `https://x.com/${entry.by}`, ...external, text: `@${entry.by}` });
     const links = el('p', { className: 'fame-links' },
       postOk(entry.post) ? el('a', { href: entry.post, ...external, text: 'their post' }) : null,
-      el('a', { href: window.dukPostHref ? window.dukPostHref(`${entry.caption || 'on the duk wall of fame.'} by @${entry.by}`, entry.src) : '#', ...external, text: 'post it' }));
+      el('a', { href: window.duckPostHref ? window.duckPostHref(`${entry.caption || 'on the duck wall of fame.'} by @${entry.by}`, entry.src) : '#', ...external, text: 'post it' }));
     return el('article', { className: 'fame-card', id: `fame-${entry.id}` },
       el('span', { className: 'fame-number', text: `no. ${number}` }),
       art(entry),

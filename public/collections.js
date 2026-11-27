@@ -36,12 +36,12 @@
     let current = 0;
     let backdropPress = false;
 
-    const postFor = (strip) => window.dukPostHref(strip.title, strip.src);
-    const downloadName = (strip) => `duk-comic-${strip.number}-${baseName(strip.src)}`;
+    const postFor = (strip) => window.duckPostHref(strip.title, strip.src);
+    const downloadName = (strip) => `duck-comic-${strip.number}-${baseName(strip.src)}`;
     // copy image (mouse) / share with the strip (touch) in the dialog, from app.js.
-    const preparePicture = window.dukPictureButtons($('comics-dialog-share'), $('comics-dialog-copy'), () => {
+    const preparePicture = window.duckPictureButtons($('comics-dialog-share'), $('comics-dialog-copy'), () => {
       const strip = strips[current];
-      return strip && { src: strip.src, name: downloadName(strip).replace(/\.[^.]+$/, ''), text: window.dukPostText(strip.title, strip.src) };
+      return strip && { src: strip.src, name: downloadName(strip).replace(/\.[^.]+$/, ''), text: window.duckPostText(strip.title, strip.src) };
     });
 
     function renderStrip(strip, position) {
@@ -129,7 +129,7 @@
       backdropPress = false;
     });
 
-    window.dukMedia().then((media) => {
+    window.duckMedia().then((media) => {
       const ids = new Set();
       for (const item of Array.isArray(media.comics) ? media.comics : []) {
         if (!item || !localAsset(item.src) || isVideo(item.src)) continue;
@@ -168,7 +168,7 @@
     replies: {
       title: 'the reply pack.', label: 'reply pack', eyebrow: 'replies', size: [1200, 675],
       howto: 'pictures for replying to bad news. no caption needed.',
-      empty: 'no reply pictures yet. replying "duk." works fine for now.'
+      empty: 'no reply pictures yet. replying "duck." works fine for now.'
     },
     templates: {
       title: 'templates.', eyebrow: 'blank', size: [1000, 1000],
@@ -229,7 +229,7 @@
         image.addEventListener('load', measure, { once: true });
         thumb = el('a', { class: 'kit-thumb', href: item.src, target: '_blank', rel: 'noopener', 'aria-label': `open ${item.title} full size` }, [image]);
       }
-      const save = el('a', { class: 'button kit-save', href: item.src, download: `duk-${slug(group)}-${baseName(item.src)}`, text: 'download', 'aria-label': `download ${item.title}` });
+      const save = el('a', { class: 'button kit-save', href: item.src, download: `duck-${slug(group)}-${baseName(item.src)}`, text: 'download', 'aria-label': `download ${item.title}` });
       const fill = group === 'templates' || group === 'formats'
         ? el('a', { class: 'button kit-save', href: `maker.html?base=${encodeURIComponent(item.src)}#maker`, text: 'fill it in', 'aria-label': `fill in ${item.title} in the maker` })
         : null;
@@ -253,7 +253,7 @@
           return el('li', {}, [code, button]);
         })),
         lineStatus,
-        el('a', { class: 'button', href: 'assets/replies/lines.md', download: 'duk-reply-lines.md', text: `download all ${lines.length} lines` })
+        el('a', { class: 'button', href: 'assets/replies/lines.md', download: 'duck-reply-lines.md', text: `download all ${lines.length} lines` })
       ]);
     }
 
@@ -273,14 +273,14 @@
             el('p', { class: 'eyebrow', text: `${known ? known.eyebrow : 'other'} / ${count}` }),
             el('h2', { id: titleId, text: known ? known.title : `${name}.` })
           ]),
-          el('p', { class: 'kit-howto', text: known ? known.howto : 'more duk files.' })
+          el('p', { class: 'kit-howto', text: known ? known.howto : 'more duck files.' })
         ]),
         body,
         ...(lines.length ? [replyLines(lines)] : [])
       ]);
     }
 
-    window.dukMedia().then((media) => {
+    window.duckMedia().then((media) => {
       const kit = media.kit && typeof media.kit === 'object' && !Array.isArray(media.kit) ? media.kit : {};
       const lines = (Array.isArray(media.replyLines) ? media.replyLines : [])
         .filter((line) => typeof line === 'string' && line.trim()).map((line) => line.trim());
